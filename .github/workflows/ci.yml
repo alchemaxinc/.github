@@ -10,7 +10,7 @@ concurrency:
 
 env:
   PANDOC_VERSION: '3.8.3'
-  VERCEL_VERSION: '50.1.6'
+  VERCEL_VERSION: '68.0.0'
   WEB_MD_PATH: 'profile/README.md'
   PANDOC_FILTER: 'web/pandoc/filters/year.lua'
   PANDOC_TEMPLATE: 'web/pandoc/templates/alchemax.html'
@@ -103,12 +103,11 @@ jobs:
       - name: Deploy to Vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          # The token is scoped to the project, so it has no user behind it.
+          # Select the team and project by ID instead of `vercel link`.
+          VERCEL_ORG_ID: team_gKpMYbWRkldntE5VoN8jmS9J
+          VERCEL_PROJECT_ID: prj_QPzWluBx5AYwJuePFg0G7aG6bFeo
         run: |
-          vercel link \
-            --token $VERCEL_TOKEN \
-            --project alchemax-website \
-            --yes
-
           vercel deploy \
             --prod \
             --token=$VERCEL_TOKEN \
